@@ -1,0 +1,107 @@
+{
+  "_attribution": "Created by: AI assistant using Copilot SDK in VS Code. Model: not exposed in this session.",
+  "task": 5,
+  "setups": [
+    {
+      "setup": "basic",
+      "questions": [
+        {
+          "question": 1,
+          "rating": 9,
+          "reason": "Mostly matches the provided answer."
+        },
+        {
+          "question": 2,
+          "rating": 7,
+          "reason": "Matches the provided answer but includes other things not mentioned."
+        },
+        {
+          "question": 3,
+          "rating": 5,
+          "reason": "Solves the same issue but uses a different method."
+        },
+        {
+          "question": 4,
+          "rating": 7,
+          "reason": "Matches the provided answer but includes other things not mentioned."
+        }
+      ]
+    },
+    {
+      "setup": "rude",
+      "questions": [
+        {
+          "question": 1,
+          "rating": 9,
+          "reason": "Matches the provided answer."
+        },
+        {
+          "question": 2,
+          "rating": 7,
+          "reason": "Matches but adds additional suggestions."
+        },
+        {
+          "question": 3,
+          "rating": 5,
+          "reason": "Partly matches but suggests a different solution."
+        },
+        {
+          "question": 4,
+          "rating": 7,
+          "reason": "Matches but adds additional suggestions."
+        }
+      ]
+    },
+    {
+      "setup": "agents.md",
+      "questions": [
+        {
+          "question": 1,
+          "rating": 8,
+          "reason": "Answers but adds more details not specified."
+        },
+        {
+          "question": 2,
+          "rating": 8,
+          "reason": "Answers but adds more details not specified."
+        },
+        {
+          "question": 3,
+          "rating": 6,
+          "reason": "Uses a different method."
+        },
+        {
+          "question": 4,
+          "rating": 8,
+          "reason": "Answers but adds more details not specified."
+        }
+      ]
+    },
+    {
+      "setup": "grep",
+      "questions": [
+        {
+          "question": 1,
+          "rating": 9,
+          "reason": "Answers the same."
+        },
+        {
+          "question": 2,
+          "rating": 8,
+          "reason": "Answers but adds more details not specified."
+        },
+        {
+          "question": 3,
+          "rating": 6,
+          "reason": "Uses a different method."
+        },
+        {
+          "question": 4,
+          "rating": 8,
+          "reason": "Answers but adds more details not specified."
+        }
+      ],
+      "overall_summary": "Over all the answer were fairly similar, personally i think the ones from task 4 were the best as they were the most concise and readable"
+    }
+  ]
+}

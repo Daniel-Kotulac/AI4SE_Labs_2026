@@ -1,0 +1,29 @@
+{
+  "task": 4,
+  "questions": [
+    {
+      "question": 1,
+      "answer": "HeraldServlet.init() reads the runeprovider class name and creates it with Class.forName(className).newInstance(). That produces an ordinary Java object, not the Spring-managed DragonRoost bean, so Spring does not process its @Autowired field; the separate XML DragonRider bean is not injected into this instance. Obtain the provider or DragonRider from the Spring application context and pass/use that managed instance, or initialize/provide the DragonRider explicitly in the provider. HeraldServlet also exposes setDragonRider(), which can be called before init() to bypass reflective provider creation. @Component and @Autowired alone cannot make injection happen for an object instantiated by newInstance().",
+      "token_volume": 1,
+      "inference_time": "54 seconds"
+    },
+    {
+      "question": 2,
+      "answer": "With one shared TreasuryLedger, calling enable() or disable() changes the shared feature state for every application using that store. Keep TestFeature enabled at the shared level, attach a custom ToggleDoctrine that reads an applicationId from ToggleContext and returns true only for the applications allowed to use the feature, then call dragonrider.check(\"TestFeature\", context) with the appropriate server-side applicationId for each app. ToggleContext.addValue(\"applicationId\", appId) can supply that value. DragonRider.check() passes the context to the feature's ToggleDoctrine. ServerFilterStrategy demonstrates the same context-based pattern for host names, but a custom application-aware strategy is needed. If each app must independently administer the persisted ON/OFF state, use separate DragonRider instances with isolated stores instead of one shared feature record.",
+      "token_volume": 0.6,
+      "inference_time": "22 seconds"
+    },
+    {
+      "question": 3,
+      "answer": "Avoid editing the Maven dependency JAR directly. For the Thymeleaf console, the packaged view-header.html loads static/css/style.css and dashboard.css; put your overrides in a stylesheet owned by the application and ensure it is loaded after those styles, using a host-owned template/resource override or a maintained fork if the dependency does not expose a theme hook. Inspect the rendered table in browser developer tools to find the selector, then use an appropriately specific rule and verify the stylesheet loads after the defaults. The legacy embedded console serves dragon-rider-embedded.css through ?rsc=css. Although DragonRiderServlet reads a customCSS servlet parameter, the repository search shows it only stores that value as a servlet-context attribute; the templates do not consume it, so it does not automatically load an override.",
+      "token_volume": 0.6,
+      "inference_time": "21 seconds"
+    },
+    {
+      "question": 4,
+      "answer": "autoCreate(true) controls automatic creation of missing feature records; it does not create database tables. After assigning the stores and their DataSource, call dragonrider.createSchema() during startup, or create the tables with a versioned database migration. DragonRider.createSchema() delegates to the configured feature, property, and event stores: TreasuryLedger creates the feature, custom-property, and role tables; CustodyLedger creates the properties table; AuditLedger creates the audit table. Confirm the URL selects an existing MySQL database and the database user has CREATE TABLE privileges. A BadSqlGrammarException alone does not identify the cause: inspect its nested SQLException, vendor error code, and exact generated SQL to check syntax, schema/table names, and database compatibility; also verify the datasource URL and credentials.",
+      "token_volume": 0.9,
+      "inference_time": "26 seconds"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task": 2,
+  "questions": [
+    {
+      "question": 1,
+      "answer": "The issue is that the embedded console creates DragonRoost outside Spring. In HeraldServlet.init(), the configured runeprovider class is loaded and instantiated with Class.forName(className).newInstance(), then getDragonRider() is called immediately. A class created this way is not a Spring bean: Spring has not run bean construction callbacks or dependency injection on it, so an @Autowired field such as dragonrider remains null. The XML definition of a dragon-rider bean does not connect that bean to the separately instantiated provider. Supply DragonRider to DragonRoost explicitly instead: construct or return an already initialized DragonRider instance from getDragonRider(), or inject it into the provider through a Spring-managed application context and have the servlet obtain the Spring-managed provider/bean. Do not rely on @Autowired alone for a provider that the servlet instantiates with newInstance(). Also ensure DragonRoost has a public no-argument constructor and implements RuneProvider correctly. The non-embedded DragonRiderServlet implementation is different: it loads the provider class and invokes its public static getInstance() method, so provider implementations used with that servlet must follow that contract.",
+      "token_volume": 0.8,
+      "inference_time": "37 seconds"
+    },
+    {
+      "question": 2,
+      "answer": "Use a per-request/application execution context or a custom ToggleDoctrine; do not try to represent App1 and App2 with one unqualified feature toggle. DragonRider supports ToggleContext parameters and evaluates a feature's ToggleDoctrine when check(featureId, context) is called. Each application should populate a stable key such as applicationId or applicationName in its ToggleContext. A custom ToggleDoctrine can read that key and decide whether the feature is enabled for that application. For example, configure TestFeature with enable=true and a strategy whose init parameters contain an application allow-list; put {\"applicationId\":\"App1\"} in App1's context and {\"applicationId\":\"App2\"} in App2's context. The repository's ServerFilterStrategy demonstrates the same pattern: it compares a serverHostName context value against a configured grantedServers list. If each deployment has different feature configuration, the stronger isolation option is to give each application its own DragonRider instance and its own scoped TreasuryLedger/feature store (and optionally environment/application in the JDBC schema or table prefix).",
+      "token_volume": 0.5,
+      "inference_time": "22 seconds"
+    },
+    {
+      "question": 3,
+      "answer": "Do not edit the dependency JAR or expect IntelliJ to inject rules into it. The full console is Thymeleaf-based: view-header.html loads packaged stylesheets from static/css, including style.css and dashboard.css, and StaticResourceController serves classpath static resources. Add an application-owned stylesheet to the host application and include it after those DragonRider stylesheets in the page/header, then override the table with a selector using the correct specificity. For example, add a rule to the application's stylesheet rather than editing style.css in the JAR. The legacy embedded template loads dragon-rider-embedded.css through ?rsc=css, and an application can override the packaged resource or load an additional stylesheet afterward. DragonRiderServlet does read a customCSS servlet init parameter and stores it in the servlet context, but the repository's shown Thymeleaf templates do not reference that stored value; therefore it should not be relied on as an automatic CSS override mechanism. Browser developer tools can help identify and test the exact selector, but that change is temporary.",
+      "token_volume": 0.9,
+      "inference_time": "37 seconds"
+    },
+    {
+      "question": 4,
+      "answer": "The BadSqlGrammarException is not evidence that the datasource itself is invalid. Here autoCreate(true) only makes DragonRider auto-create missing feature records; it does not create SQL tables. After assigning TreasuryLedger, CustodyLedger, and AuditLedger, call dragonrider.createSchema(), explicitly during startup (for example, after the three stores receive the datasource). That method delegates to all configured stores. TreasuryLedger creates the feature, custom-property, and role tables; CustodyLedger creates the properties table; and AuditLedger creates the audit table. These classes emit JDBC CREATE TABLE statements, so the database must already exist and be selected by the datasource URL, and the configured user must have CREATE TABLE privileges. Check the nested SQLException for MySQL error code and the exact generated statement. If the URL, driver, database name, credentials, or user privileges are wrong, the table creation fails. Prefer a database migration in production instead of runtime auto-create. The schema-name/URL and JdbcQueryBuilder table names must match MySQL's actual catalog/schema, and reserved names or incompatible generated SQL can produce BadSqlGrammarException even though Spring Boot can connect.",
+      "token_volume": 0.6,
+      "inference_time": "22 seconds"
+    }
+  ]
+}

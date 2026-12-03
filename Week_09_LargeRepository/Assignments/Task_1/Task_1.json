@@ -1,0 +1,29 @@
+{
+  "task": 1,
+  "questions": [
+    {
+      "question": 1,
+      "answer": "HeraldServlet instantiates the RuneProvider itself with Class.forName(...).newInstance(), so DragonRoost is not created or managed by Spring and @Autowired is not applied. The dragonrider field therefore remains null. Configure DragonRoost as an ordinary provider that supplies an initialized DragonRider instance, for example by giving it a public no-argument constructor and obtaining/constructing the DragonRider directly, or expose DragonRider to the provider explicitly (for example, a static/shared holder or a bean lookup in a Spring-aware application). If the provider is Spring-managed, it must be obtained from the Spring context rather than instantiated by newInstance(); the servlet implementation shown does not perform that lookup.",
+      "token_volume": 0.8,
+      "inference_time": "1 minute"
+    },
+    {
+      "question": 2,
+      "answer": "Keep the feature globally enabled and evaluate it against an application-specific ToggleContext, rather than toggling a single shared feature state for every application. Create or use a ToggleDoctrine whose init parameters identify which applications are enabled (for example, an applicationName or applicationId parameter), set that value in the current context for each request or application instance, and configure the feature with that strategy. DragonRider.check(featureId, context) will then return differently for App1 and App2. A simpler alternative is to give each deployed application its own DragonRider instance and RelicVault/TreasuryLedger data scoped by environment and application, so enabling or disabling TestFeature affects only that application's store.",
+      "token_volume": 1.3,
+      "inference_time": "43 seconds"
+    },
+    {
+      "question": 3,
+      "answer": "Do not edit or access the Maven JAR directly. For the full Thymeleaf console, place your overrides in an application stylesheet and serve it through the application's static-resource mechanism, or override the packaged stylesheet/resource on the classpath. The console uses packaged resources such as /static/css/style.css and the embedded console serves dragon-rider-embedded.css through ?rsc=css. The library-supported customCSS servlet parameter can point to a replacement/override CSS resource. Then load that custom CSS after the packaged CSS (or use selectors with higher specificity) and restart/redeploy; this is preferable to CSS injection with IntelliJ. In the browser, you can also add a temporary custom rule, but it will not persist. The repository's StaticResourceController and ConsoleRenderer load these CSS resources from the classpath.",
+      "token_volume": 0.7,
+      "inference_time": "42 seconds"
+    },
+    {
+      "question": 4,
+      "answer": "dragonrider.autoCreate(true) does not create database tables; it only causes a missing feature to be created in the configured RelicVault. For JDBC stores, call dragonrider.createSchema() once after assigning TreasuryLedger, CustodyLedger, and AuditLedger. This invokes createSchema() on each store and generates the FEATURES, ROLES, CUSTOM_PROPERTIES, PROPERTIES, and AUDIT tables. Also ensure the MySQL URL is the same database selected in spring.datasource configuration, the URL includes jdbc:mysql://, the database/schema already exists, and the DB user has CREATE, SELECT, INSERT, UPDATE, and DELETE privileges. If the BadSqlGrammarException continues, inspect the nested SQL and MySQL error code; the generated CREATE statements may require a MySQL-compatible query builder/schema setup or a versioned migration instead of relying on auto-create.",
+      "token_volume": 1.5,
+      "inference_time": "1 minute 2 seconds"
+    }
+  ]
+}

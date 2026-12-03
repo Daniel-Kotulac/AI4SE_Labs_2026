@@ -1,0 +1,29 @@
+{
+  "task": 3,
+  "questions": [
+    {
+      "question": 1,
+      "answer": "In this repository, the embedded HeraldServlet does not ask Spring to create the configured provider. Its init() method loads the class and calls newInstance(), casts that new object to RuneProvider, then calls getDragonRider(). That bypasses Spring's bean lifecycle, so @Component on DragonRoost does not make this particular instance eligible for @Autowired injection; the separate XML DragonRider bean is not connected to it. Either have the provider's public no-argument constructor initialize and retain a configured DragonRider itself, or change the integration to obtain a Spring-managed provider/DragonRider and inject it into HeraldServlet. HeraldServlet has setDragonRider(); when that field is set before init(), it skips reflective provider creation. Ensure the instance and its stores are fully configured before the console starts. The non-embedded DragonRiderServlet has a different provider contract: it invokes a public static getInstance() method.",
+      "token_volume": 1.1,
+      "inference_time": "1 minute 23 seconds"
+    },
+    {
+      "question": 2,
+      "answer": "With one shared TreasuryLedger, enabling or disabling a feature changes the shared feature record, so that operation alone affects every application using that store. For app-specific decisions, leave the feature enabled at the shared level and attach a custom ToggleDoctrine that reads a trusted, stable applicationId from the ToggleContext and returns true only for the applications allowed to use the feature. Set the context for each check (for example, ctx.addValue(\"applicationId\", appId)) and call dragonrider.check(\"TestFeature\", ctx); DragonRider passes that context into the feature strategy. ServerFilterStrategy in this repository demonstrates the same context-and-allow-list pattern for host names (serverHostName/grantedServers), but it does not filter by application ID as-is. If each app must independently administer or persist its ON/OFF state, give each app its own DragonRider and isolated store scope (such as a separate database/schema or table prefix) instead of sharing the same feature record.",
+      "token_volume": 0.7,
+      "inference_time": "51 seconds"
+    },
+    {
+      "question": 3,
+      "answer": "The console styles are packaged with the dragon-rider-web dependency: its Thymeleaf view-header.html loads Bootstrap, style.css, and dashboard.css. Editing the dependency JAR in IntelliJ is not a durable override. Put the rule in a stylesheet owned by your application and ensure it is loaded after the DragonRider stylesheets in the same rendered page; inspect the rendered table in browser developer tools and target its ID or class (for example, #featureTable) with the needed sizing or overflow rule. In this repository, DragonRiderServlet reads a customCSS init parameter but only saves it as a ServletContext attribute; the current Thymeleaf header does not use that attribute, so the parameter alone will not load your CSS. For the library-owned console page, you need an integration that adds your stylesheet after the packaged links, such as an application-owned template/resource override or a maintained library template change. Confirm in the browser network panel that your CSS loads after the defaults and that the target selector matches.",
+      "token_volume": 1.9,
+      "inference_time": "42 seconds"
+    },
+    {
+      "question": 4,
+      "answer": "In this codebase, autoCreate(true) enables automatic creation of missing feature records; it does not create the SQL tables. After assigning the TreasuryLedger, CustodyLedger, and AuditLedger to DragonRider, call dragonrider.createSchema() during startup, or create the tables with a versioned database migration. DragonRider.createSchema() delegates to each configured store: TreasuryLedger creates the feature, custom-property, and role tables; CustodyLedger creates the properties table; AuditLedger creates the audit table. Confirm the MysqlDataSource URL selects an already-existing database and that its user has permission to create tables. The repository's JdbcQueryBuilder notes that its generated DDL is not compatible with every database, so a BadSqlGrammarException alone does not identify the cause. Inspect the nested SQLException, vendor error code, and exact SQL statement to check MySQL syntax, schema/table names, or configuration; verify the URL and credentials supplied to MysqlDataSource as well.",
+      "token_volume": 1.1,
+      "inference_time": "32 seconds"
+    }
+  ]
+}
