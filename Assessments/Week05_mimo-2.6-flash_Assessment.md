@@ -1,0 +1,43 @@
+# Assessment by mimo-2.6-flash
+
+## Week 05 Designing — Task 1
+- Awarded: 1.5b out of 1.5b
+- The conversation notes cover three genuinely distinct architectures (modular monolith, microservices, serverless managed platform), each with a plain-language mental model, an implementation shape, appeal, drawbacks, and an explicit "NFFH fit" verdict, and they are correctly prefaced by a structured requirements analysis (system summary, three roles, and a list of undecided product rules such as multi-seller carts and cancellation stock release) before any architecture is proposed. The trade-offs are real rather than textbook, and the low-level pain is specific: one database transaction versus a coordinated reserve/confirm/release workflow with idempotent retries across services (Notes line 39), row locking or conditional stock updates to protect the scarce-inventory invariant (lines 25, 55), and function execution/concurrency/connection limits plus emulator-vs-production drift for serverless (line 61). Praise is due for the closing "general design points" section — price/name snapshots on order lines, server-side authority over price and stock, audit of admin actions — which shows the student internalized cross-cutting correctness concerns, not just the three labels. A weakness hint: the record reads more like a polished assistant-written summary than a dialogue — there is no visible trace of the student probing back ("do you actually understand the architecture..."), e.g., no recorded follow-up questions testing the microservices checkout story or asking for a concrete transaction sketch, which is the understanding-check the assignment explicitly asks for. Improvement suggestion: include a short Q&A excerpt or a "questions I asked and what they revealed" subsection, and add one worked micro-detail (e.g., 5-line pseudocode for the conditional decrement of stock) so the record demonstrably reflects the painful low-level part being examined, not just described.
+
+## Week 05 Designing — Task 2
+- Awarded: 1.5b out of 1.5b
+- The ADR is informative and complete: status/date/owners header, Context, numbered Decision drivers, the Decision with a five-module breakdown, a conceptual ASCII diagram, a dedicated order/inventory consistency section, data and access boundaries, split positive/negative consequences with mitigations, an implementation outline, revisit criteria, references, and — after the student's revision request — an "Alternatives considered" section at the end comparing all three options with benefits and costs. The conversation record exists separately, honestly labels itself a summary rather than a transcript, and documents the iteration: the user asked for the alternatives to be moved to the end and the ADR was restructured accordingly (Task 2 notes lines 39–41), with additional feedback (plainer explanations, per-task notes files) recorded in the Task 3 review. Praise for the intellectual honesty of keeping the status at **Proposed**, deferring language/framework/vendor choices as open decisions (ADR line 111), and listing explicit revisit criteria — many student ADRs prematurely declare "Accepted" with a tech stack bolted on. A weakness hint: only one ADR revision round is explicitly documented when the prompt asks to modify it "a few times", and the References section points at `NFFH_Architecture_Notes.md` (ADR line 128), a file that does not exist — the actual Task 1 record is `NFFH_Task_1_Notes.md`, so the cross-link is broken. Improvement suggestion: add a brief revision log (date, what was asked, what changed) inside the notes to make the iteration auditable, and include a small weighted scoring matrix against the five decision drivers so the comparison has explicit scoring rather than only prose benefits/costs.
+
+## Week 05 Designing — Task 3
+- Awarded: 2b out of 2b
+- The skill exists as a proper `SKILL.md` with frontmatter (name, description, argument-hint), a five-step workflow (scope/evidence → comparable proposals → recommend without overstating → explain and record → review/verify), two bundled asset templates (ADR_TEMPLATE.md, CONVERSATION_NOTES_TEMPLATE.md), and a "Principles learned" section that genuinely harvests Task 1/2 lessons — notably the dimension distinction (application structure vs. hosting model, "serverless can host a modular monolith") and the inventory-concurrency invariant. The comparison report is substantive: it separates what worked, what the review found, and a mapping table from each observed need to the specific skill feature that addresses it, and it explicitly re-performed tasks with the skill in a new session (report line 5 and conclusion). Praise for the report's unusual candor — it states outright that no elapsed-time or prompt-length measurements exist and frames the speedup as qualitative user assessment rather than inventing a benchmark, which is exactly the epistemic hygiene the skill itself mandates ("Do not claim a measured time saving unless it actually occurred", SKILL.md line 65). A weakness hint: no artifacts from the skill-driven rerun (a second-session notes file or ADR) were saved in the repository, so the "before vs. after" comparison rests entirely on the report's assertion and cannot be independently verified. Improvement suggestion: commit the outputs of the skill-guided session (e.g., `NFFH_Task1_skillrun_notes.md` and `NFFH_ADR_002_skillrun.md`) and tabulate concrete deltas — number of prompts, revision rounds, and structural corrections in each run — so future readers can see the improvement instead of taking it on trust.
+
+| Task | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| Task 1 — Architecture discussion with ≥3 different architectures, trade-offs, and low-level implementation pain points | YES | 1.5 | |
+| Task 2 — ADR created, iterated, and inspected, with conversation record | YES | 1.5 | |
+| Task 3 — Skill created and used to reproduce tasks, with a comparison report | YES | 2 | |
+
+### Evidence for each met requirement
+
+**Task 1** - `Tasks/NFFH_Task_1_Notes.md:5` — "The user asked for an explanation ... of three possible architectures ... and asked that notes be kept" — the note-taking instruction was given up front as the assignment requires.
+
+**Task 1** - `Tasks/NFFH_Task_1_Notes.md:21,35,49` — three sections "1. Modular monolith", "2. Microservices", "3. Serverless managed platform" — at least three materially different architectures are each explained with implementation shape, appeal, drawbacks, and NFFH fit.
+
+**Task 1** - `Tasks/NFFH_Task_1_Notes.md:39,45,61` — distributed checkout reservation/retry idempotency, cross-service data/partial-failure handling, and function execution/connection limits — concrete painful low-level implementation details are discussed, not just high-level labels.
+
+**Task 1** - `Tasks/NFFH_Task_1_Notes.md:7-17` — "NFFH in brief" roles and undecided product rules preceding all proposals — the discussion is prefaced by a structured requirements analysis.
+
+**Task 2** - `Tasks/NFFH_ADR_001_Modular_Monolith.md:1-156` — full ADR with Context, Decision drivers, Decision + diagram, Consequences, Implementation outline, Revisit criteria, and end-placed Alternatives considered — a complete, informative ADR derived from the Task 1 options.
+
+**Task 2** - `Tasks/NFFH_Task_2_Conversation_Notes.md:39-41` — "The user asked to move the alternative choices to the end of the ADR. The ADR was reorganized..." — documented inspection and iteration of the ADR in response to user feedback.
+
+**Task 2** - `Tasks/NFFH_ADR_001_Modular_Monolith.md:130-156` — Alternatives considered comparing modular monolith, microservices, and serverless with benefits and costs per option — comparison of the alternatives is present in the final ADR.
+
+**Task 2** - `Tasks/NFFH_Task_2_Conversation_Notes.md:1-56` — a dedicated conversation-notes file for the Task 2 discussion, explicitly labeled a summary rather than a transcript — the conversation record output exists.
+
+**Task 3** - `.github/skills/architecture-proposal-adr/SKILL.md:1-73` — SKILL.md with frontmatter, five-step workflow, verification checklist, and principles harvested from the prior sessions — the skill captures the requirements→proposals→decision→ADR workflow.
+
+**Task 3** - `.github/skills/architecture-proposal-adr/assets/ADR_TEMPLATE.md` and `CONVERSATION_NOTES_TEMPLATE.md` — bundled templates referenced by the skill — the skill ships reusable assets for both required outputs.
+
+**Task 3** - `Tasks/NFFH_Task_3_Skill_Comparison.md:5,24-35,39` — report describing the skill-guided re-run in a new session, a need-to-feature mapping table, and a before/after conclusion — a substantive comparison report against the Tasks 1–2 baseline exists.
